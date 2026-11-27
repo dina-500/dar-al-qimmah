@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: #ffffff;
+  color: #1f2421;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.booking-submit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.booking-submit::after {
+  position: absolute;
+  z-index: -1;
+  top: -60%;
+  right: -35%;
+  width: 24%;
+  height: 220%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: rotate(18deg);
+  animation: bookingShine 3.2s ease-in-out infinite;
+}
+
+@keyframes bookingShine {
+  0%, 45% { right: -35%; opacity: 0; }
+  55% { opacity: 1; }
+  100% { right: 115%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-submit::after { animation: none; }
+}
+
+.dark body {
+  background-color: #101a15;
+  color: #f1f5f2;
+}
+/* Site-wide dark theme */
+.dark [class~="bg-[#f1f6f2]"],
+.dark [class~="bg-white"] {
+  background-color: #101a15 !important;
+}
+
+.dark [class~="bg-[#eaf2ec]"],
+.dark [class~="bg-[#dceee1]"],
+.dark [class~="bg-[#e6ebe8]"],
+.dark [class~="bg-[#d5e9da]"] {
+  background-color: #1e3026 !important;
+}
+
+.dark [class~="text-[#173b2e]"],
+.dark [class~="text-[#143a33]"],
+.dark [class~="text-[#17382b]"],
+.dark [class~="text-[#1f2421]"],
+.dark [class~="text-[#45534a]"],
+.dark [class~="text-[#4b5a52]"],
+.dark [class~="text-[#52675a]"],
+.dark [class~="text-[#5b6b63]"],
+.dark [class~="text-[#60776a]"] {
+  color: #d6e3d9 !important;
+}
+
+.dark [class~="border-[#d7e4db]"],
+.dark [class~="border-[#d7e4e0]"],
+.dark [class~="border-[#dce2dc]"],
+.dark [class~="border-[#c8dfcf]"],
+.dark [class~="border-[#cbded1]"],
+.dark [class~="border-[#e3e8e5]"],
+.dark [class~="border-[#e0e9e3]"] {
+  border-color: #34453b !important;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  color: #f1f5f2;
+  background-color: #16241d;
+  border-color: #45594c;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #aab8ae;
+}

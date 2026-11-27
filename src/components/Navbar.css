@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&display=swap');
+
+/* =========================
+   NAVBAR VARIABLES
+========================= */
+
+:root {
+  --nav-bg: #eef1ee;
+  --nav-border: #dce2dc;
+
+  --primary-green: #26533c;
+  --primary-green-dark: #1c3f2d;
+
+  --gold: #c6a34a;
+  --gold-light: #d9ba68;
+
+  --text-dark: #1f2421;
+  --text-muted: #6c757d;
+
+  --phone-border: #c5d1c8;
+
+  --link-active-bg: rgba(38, 83, 60, 0.09);
+  --link-hover-bg: rgba(38, 83, 60, 0.05);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+
+  transition: all 0.3s ease;
+}
+
+.navbar__container {
+  max-width: 1320px;
+  min-height: 130px;
+  margin: auto;
+  padding: 8px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.navbar__logo {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.navbar__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navbar__title {
+  font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--primary-green);
+}
+
+.navbar__subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.navbar__link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 12px 2px;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+
+  color: #45534a;
+
+  transition: color 0.25s ease, transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Animated underline (desktop) */
+
+.navbar__link::after {
+  content: "";
+  position: absolute;
+
+  bottom: 3px;
+  right: 0;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 10px;
+  background: var(--primary-green);
+
+  transition: width 0.3s ease;
+}
+
+/* Hover فقط على الأجهزة اللي فيها ماوس، عشان ميفضلش عالق بعد اللمس على الموبايل */
+@media (hover: hover) and (pointer: fine) {
+  .navbar__link:hover {
+    transform: translateY(-1px);
+    color: var(--primary-green);
+  }
+
+  .navbar__link:hover::after {
+    width: 100%;
+  }
+}
+
+/* الصفحة الحالية: لون أخضر + خط ذهبي تحت العنوان */
+.navbar__link--active,
+.navbar__link[aria-current="page"] {
+  color: var(--primary-green);
+  font-weight: 800;
+}
+
+.navbar__link--active::after,
+.navbar__link[aria-current="page"]::after {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+.navbar__book-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border: 1px solid #d4af4f;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d9ba68, #c6a34a);
+  color: #17392e;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 7px 18px rgba(132, 101, 31, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.navbar__book-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(132, 101, 31, 0.24);
+  background: linear-gradient(135deg, #e7cd88, #d4af4f);
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* =========================
+   LIGHT / DARK BUTTON
+========================= */
+
+.theme-toggle {
+  position: relative;
+  width: 68px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--phone-border);
+  border-radius: 999px;
+
+  background: #ffffff;
+  color: var(--primary-green);
+
+  cursor: pointer;
+
+  transition: background 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-green);
+  color: #ffffff;
+  border-color: var(--primary-green);
+}
+
+.theme-toggle__icons {
+  position: absolute;
+  inset: 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.theme-toggle__thumb {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-green);
+  color: white;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.18);
+  transition: transform 0.32s cubic-bezier(.2,.8,.2,1), background 0.3s ease;
+}
+
+.theme-toggle__thumb--dark { transform: translateX(-30px); }
+
+/* =========================
+   PHONE BUTTON
+========================= */
+
+.navbar__phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 18px;
+
+  border: 1.5px solid var(--phone-border);
+  border-radius: 999px;
+
+  color: var(--primary-green);
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
+}
+
+.navbar__phone-btn:hover {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+  color: #ffffff;
+}
+
+/* =========================
+   MOBILE MENU BUTTON
+========================= */
+
+.navbar__toggle {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: 1px solid var(--phone-border);
+  border-radius: 9px;
+
+  color: var(--primary-green);
+  cursor: pointer;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+.dark .navbar {
+  --nav-bg: #17231e;
+  --nav-border: #34453b;
+
+  --text-dark: #f1f5f2;
+  --text-muted: #aab8ae;
+
+  --phone-border: #45594c;
+
+  --primary-green: #72b895;
+  --primary-green-dark: #315e47;
+
+  --link-active-bg: rgba(114, 184, 149, 0.14);
+  --link-hover-bg: rgba(114, 184, 149, 0.07);
+}
+
+.dark .navbar__link {
+  color: #cbd5ce;
+}
+
+.dark .navbar__link--active,
+.dark .navbar__link[aria-current="page"] {
+  color: #8bc5a4;
+}
+
+.dark .navbar__link::after {
+  background: #8bc5a4;
+}
+
+.dark .navbar__link--active::after,
+.dark .navbar__link[aria-current="page"]::after {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dark .navbar__link:hover {
+    color: #8bc5a4;
+  }
+}
+
+.dark .theme-toggle {
+  background: #26372e;
+  color: #d4af4f;
+  border-color: #45594c;
+}
+
+.dark .theme-toggle__thumb { background: #d4af4f; color: #17392e; }
+
+.dark .navbar__book-btn { color: #17392e; }
+
+.dark .dark .navbar__phone-btn {
+  color: #d4eadb;
+}
+
+.dark .navbar__phone-btn:hover {
+  background: #315e47;
+  color: #ffffff;
+}
+
+.dark .navbar__toggle {
+  color: #d4eadb;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .navbar__container {
+    gap: 12px;
+  }
+
+  .navbar__nav {
+    gap: 14px;
+  }
+
+  .navbar__link {
+    font-size: 13px;
+  }
+
+    .navbar__phone-btn {
+    padding: 10px;
+  }
+
+  .navbar__phone-btn span {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar__container {
+    min-height: 104px;
+  }
+
+  .navbar__logo {
+    width: 110px;
+    height: 110px;
+  }
+
+  .navbar__nav {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+
+    padding: 16px 20px 20px;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-border);
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.07);
+  }
+
+  .navbar__nav--open {
+    display: flex;
+    animation: navReveal 220ms ease-out both;
+  }
+
+  @keyframes navReveal {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* عناصر القائمة على الموبايل: صفوف كاملة العرض */
+  .navbar__link {
+    font-size: 16px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    transform: none !important;
+  }
+
+  /* مفيش خط تحت العنوان على الموبايل، العلامة بتتعمل بخلفية وشريط جانبي */
+  .navbar__link::after {
+    display: none;
+  }
+
+  .navbar__link--active,
+  .navbar__link[aria-current="page"] {
+    background: var(--link-active-bg);
+    color: var(--primary-green);
+    font-weight: 800;
+  }
+
+  /* الشريط الذهبي على جنب العنوان الحالي (بداية السطر في RTL) */
+  .navbar__link--active::before,
+  .navbar__link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  }
+
+    .navbar__book-btn { width: 100%; min-height: 48px; margin-top: 8px; }
+
+  .navbar__toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 900px) and (hover: hover) and (pointer: fine) {
+  .navbar__link:hover {
+    background: var(--link-hover-bg);
+  }
+
+  .navbar__link--active:hover,
+  .navbar__link[aria-current="page"]:hover {
+    background: var(--link-active-bg);
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar__container {
+    min-height: 88px;
+    padding: 8px 18px;
+    gap: 12px;
+  }
+
+  /* الاسم موجود جوه اللوجو، فنخفيه على الموبايل عشان الشريط يبقى أنضف */
+  .navbar__brand-text {
+    display: none;
+  }
+
+  .navbar__logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .navbar__actions {
+    gap: 10px;
+  }
+
+  .navbar__toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .theme-toggle { width: 66px; height: 40px; }
+  .theme-toggle__thumb { width: 30px; height: 30px; top: 4px; right: 4px; }
+  .theme-toggle__thumb--dark { transform: translateX(-26px); }
+
+  .navbar__phone-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  /* القائمة المنسدلة بنفس مسافات الشريط يمين وشمال */
+  .navbar__nav {
+    padding: 16px 18px 20px;
+  }
+}
