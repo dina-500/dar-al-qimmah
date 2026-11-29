@@ -4,11 +4,16 @@ import {
   FaHotel,
   FaBus,
   FaUserShield,
+  FaWhatsapp,
+  FaCalendarCheck,
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const PHONE = '966541291120';
 const HERO_IMAGE = '/hero-mosque.jpg';
+const WHATSAPP_URL = `https://wa.me/${PHONE}?text=${encodeURIComponent(
+  'السلام عليكم، أرغب في الاستفسار عن برامج العمرة'
+)}`;
 
 const features = [
   {
@@ -51,7 +56,7 @@ export default function Hero() {
           </span>
 
           <h1 className="mt-6 font-[Rakkas] text-4xl leading-[1.5] sm:text-5xl md:text-6xl">
-           عمرةٌ ميسّرةٌ... من الرياض إلى مَكَّةَ المكرمةِ
+           عمرةٌ ميسّرةٌ... من الرياض إلى مَكَّةَ المكرمةِ
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-9 text-white/85 md:text-lg">
@@ -64,25 +69,27 @@ export default function Hero() {
               to="/booking"
               className="inline-flex items-center gap-3 rounded-full bg-[#d4af4f] px-8 py-4 font-bold text-[#143a33] shadow-lg transition hover:bg-[#e0c070] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <FaMosque />
-              احجز برنامجك الآن
+              <FaCalendarCheck />
+              ابدأ الحجز
             </Link>
 
             <a
-              href={`tel:+${PHONE}`}
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-full bg-[#2c7a62] px-8 py-4 font-bold shadow-lg transition hover:bg-[#35927a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <FaWhatsapp className="text-xl" />
+              تواصل عبر الواتساب
+            </a>
+
+            <a
+              href={`tel:+${PHONE}`}
+              className="inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-8 py-4 font-bold shadow-lg backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <FaPhoneAlt />
               اتصل بنا
             </a>
-
-            <Link
-              to="/booking"
-              className="inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-8 py-4 font-bold shadow-lg backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <FaMosque className="text-lg" />
-              ابدأ الحجز
-            </Link>
           </div>
         </div>
 

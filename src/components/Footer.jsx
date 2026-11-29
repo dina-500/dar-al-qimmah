@@ -1,8 +1,11 @@
-import { FaPhone, FaLocationDot, FaClock, FaArrowUp } from "react-icons/fa6";
+import { FaPhone, FaLocationDot, FaClock, FaArrowUp, FaWhatsapp } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import logo from "../assets/chat_media_5e81f8d313dfc323.png";
 
 const PHONE = { display: "0541291120", raw: "966541291120" };
+
+const WHATSAPP_MESSAGE = "السلام عليكم، أرغب بالاستفسار عن رحلات العمرة";
+const WHATSAPP_URL = `https://wa.me/${PHONE.raw}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 const links = [
   { label: "الرئيسية", to: "/" },
@@ -114,10 +117,22 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <FaClock className="shrink-0 text-[#d4af4f]" />
-                يوميًا من 10 صباحًا حتى 4 عصرًا
+                يوميًا رحلات من 10 الصباح إلى 4 العصر
               </li>
             </ul>
             <p className="mt-3 text-white/60">طلب أو استفسار</p>
+
+            {/* زر واتساب */}
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="تواصل معنا عبر واتساب"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1f8f55] px-6 py-3 font-bold text-white shadow-lg transition hover:bg-[#187844] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <FaWhatsapp className="text-xl" />
+              تواصل عبر واتساب
+            </a>
           </div>
         </div>
 

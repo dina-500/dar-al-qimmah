@@ -1,75 +1,78 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useScrollVideo } from '../hooks/useScrollVideo';
 
 export default function TripBenefits() {
-  const videoRef = useRef(null);
-  const [needsTap, setNeedsTap] = useState(false);
-  const [ratio, setRatio] = useState(16 / 9);
+  const { videoRef, ratio, handleLoadedMetadata } = useScrollVideo({
+    threshold: 0.4,
+  });
+
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-          video.play()
-            .then(() => setNeedsTap(false))
-            .catch(() => setNeedsTap(true));
-        } else {
-          video.pause();
-          setNeedsTap(false);
-        }
-      },
-      { threshold: [0, 0.45, 1] },
-    );
+    const syncMuteState = () => {
+      setIsMuted(video.muted);
+    };
 
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
+    syncMuteState();
+    video.addEventListener('volumechange', syncMuteState);
+    video.addEventListener('loadedmetadata', syncMuteState);
 
-  const enableSound = () => {
+    return () => {
+      video.removeEventListener('volumechange', syncMuteState);
+      video.removeEventListener('loadedmetadata', syncMuteState);
+    };
+  }, [videoRef]);
+
+  const handleToggleSound = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    video.play()
-      .then(() => setNeedsTap(false))
-      .catch(() => setNeedsTap(true));
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 1;
+    }
+    setIsMuted(nextMuted);
+
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
   };
 
   return (
-    <section dir="rtl" className="bg-[#f1f6f2] px-3 py-7 sm:px-6 sm:py-10">
+    <section dir="rtl" className="w-full bg-[#f1f6f2] px-1.5 py-5 sm:px-6 sm:py-10">
       <div
-        className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl shadow-xl"
+        className="relative mx-auto w-full max-h-[82svh] overflow-hidden rounded-2xl bg-[#0c3b28] shadow-xl sm:w-[min(100%,calc(78svh*var(--video-ratio)))] sm:max-h-none"
         style={{
-          width: `min(100%, calc(78svh * ${ratio}))`,
+          '--video-ratio': ratio,
           aspectRatio: ratio,
         }}
       >
+        <button
+          type="button"
+          onClick={handleToggleSound}
+          aria-label={isMuted ? 'افتح الصوت' : 'كتم الصوت'}
+          className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-3 py-1.5 text-xs font-medium text-white shadow-md backdrop-blur-md transition hover:bg-black/85 active:scale-95 sm:top-3 sm:right-3 sm:px-3.5 sm:py-1.5"
+        >
+          <span className="text-[13px] leading-none">{isMuted ? '🔇' : '🔊'}</span>
+          <span>{isMuted ? 'افتح الصوت' : 'الصوت مفعل'}</span>
+        </button>
+
         <video
           ref={videoRef}
-          className="block h-full w-full object-contain"
+          className="block h-full w-full object-cover sm:object-contain"
           controls
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-label="فيديو دار القمة لتنظيم رحلات العمرة"
-          onLoadedMetadata={(event) => {
-            const { videoWidth, videoHeight } = event.currentTarget;
-            if (videoHeight) setRatio(videoWidth / videoHeight);
-          }}
+          onLoadedMetadata={handleLoadedMetadata}
         >
           <source src="/dar-alqimma-promo-pro-horizontal.mp4" type="video/mp4" />
           متصفحك لا يدعم تشغيل الفيديو.
         </video>
-
-        {needsTap && (
-          <button
-            type="button"
-            onClick={enableSound}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#174b35] px-5 py-3 font-bold text-white shadow-lg"
-          >
-            اضغطي لتشغيل الفيديو بالصوت
-          </button>
-        )}
       </div>
     </section>
   );

@@ -12,8 +12,6 @@ import {
   Rows3,
   Snowflake,
   Tv,
-  Utensils,
-  Wifi,
 } from 'lucide-react';
 
 const BUSES = [
@@ -50,18 +48,18 @@ const BUSES = [
   },
 ];
 
+// تم حذف WiFi والضيافة/الوجبات من الخدمات
 const SERVICES = [
   { icon: Rows3, text: 'مساحة أكبر بين المقاعد لراحة أفضل' },
   { icon: Tv, text: 'شاشات فردية ومحتوى ترفيهي متنوع' },
-  { icon: Wifi, text: 'WiFi مجاني' },
   { icon: Snowflake, text: 'تكييف مريح طوال الرحلة' },
-  { icon: Utensils, text: 'ضيافة ومشروبات ووجبات خفيفة' },
   { icon: Plug, text: 'منافذ كهرباء وUSB للمقاعد' },
 ];
 
-// فيديوهات صفحة تفاصيل الباقة (VIP فقط)
+// فيديوهات صفحة تفاصيل كل باقة
 // ratio = أبعاد الفيديو الأصلية، عشان يتعرض كامل من غير قص ومن غير حواف سوداء
 const BUS_VIDEOS = {
+  // VIP: داخل الباص فقط
   vip: [
     {
       src: '/bus-C5l1UpXn.mp4',
@@ -70,6 +68,9 @@ const BUS_VIDEOS = {
       ratio: '9 / 16',
       portrait: true,
     },
+  ],
+  // الاقتصادية: الباص من الخارج
+  economy: [
     {
       src: '/WhatsApp%20Video%202026-11-25%20at%2012.54.45%20AM.mp4',
       poster: '/bus-outside-poster.jpg',
@@ -183,7 +184,7 @@ function BusVideos({ bus, row = false }) {
               className={`m-0 min-w-0 ${
                 row ? '' : video.portrait ? 'w-[min(100%,400px)]' : 'w-full'
               }`}
-              style={row ? { flex: `${aspect} 1 0%` } : undefined}
+              style={row ? (videos.length === 1 ? { maxWidth: '760px', width: '100%' } : { flex: `${aspect} 1 0%` }) : undefined}
             >
               <div
                 className="overflow-hidden rounded-2xl bg-[#103522] shadow-xl ring-1 ring-[#174b35]/20"
@@ -440,7 +441,7 @@ export default function Buses() {
         </header>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {BUSES.map((bus) => (
+          {[...BUSES].reverse().map((bus) => (
             <article
               key={bus.id}
               className="group overflow-hidden rounded-[2rem] border border-[#174b35] bg-[#174b35] shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
